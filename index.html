@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seren Tours - Discover Sri Lanka</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #6081be 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1734279135136-dcaca9fdffaf?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1974') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: #ffd700;
+            color: #333;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255,215,0,0.3);
+        }
+
+        .btn:hover {
+            background: #ffed4e;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255,215,0,0.4);
+        }
+
+        /* Introduction Section */
+        .intro {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .intro h2 {
+            font-size: 2.5rem;
+            color: #1e3c72;
+            margin-bottom: 1.5rem;
+        }
+
+        .intro p {
+            font-size: 1.1rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        /* Packages Section */
+        .packages {
+            background: #f8f9fa;
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1e3c72;
+            margin-bottom: 3rem;
+        }
+
+        .package-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .package-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .package-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .package-content {
+            padding: 2rem;
+        }
+
+        .package-content h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .package-duration {
+            display: inline-block;
+            background: #ffd700;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .package-content ul {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .package-content ul li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .package-content ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .package-price {
+            font-size: 1.8rem;
+            color: #1e3c72;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        /* Destinations Section */
+        .destinations {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .dest-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .dest-card {
+            position: relative;
+            height: 350px;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .dest-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .dest-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .dest-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 2rem;
+            color: white;
+        }
+
+        .dest-overlay h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Custom Tours Section */
+        .custom-tours {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .custom-tours h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .custom-tours p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .custom-form {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: #ffd700;
+        }
+
+        .copyright {
+            border-top: 1px solid #333;
+            padding-top: 1rem;
+            color: #888;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .package-grid,
+            .dest-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo"> Seren Lanka</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#packages">Packages</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#custom">Custom Tours</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Discover the Pearl of the Indian Ocean</h1>
+            <p>Experience the magic of Sri Lanka with expertly crafted tours that showcase the island's breathtaking beauty, rich culture, and warm hospitality</p>
+            <a href="#packages" class="btn">Explore Our Tours</a>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="intro">
+        
+        <h2>Welcome to Ceylon Paradise Tours</h2>
+        <p>Sri Lanka, the resplendent island nation, offers an unparalleled travel experience. From misty mountain peaks to golden beaches, ancient temples to wildlife sanctuaries, our beautiful island has something for every traveler. With over 15 years of experience, Ceylon Paradise Tours specializes in creating unforgettable journeys that capture the essence of Sri Lankan hospitality and wonder.</p>
+        <p>Whether you're seeking adventure, relaxation, cultural immersion, or wildlife encounters, our carefully curated tours and custom packages ensure your Sri Lankan dream becomes reality.</p>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="packages">
+        <h2 class="section-title">Our Tour Packages</h2>
+        <div class="package-grid">
+            <!-- 5 Day Package -->
+            <div class="package-card">
+                <img src="https://images.unsplash.com/photo-1559038331-02f4bae92a3d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2070" alt="Cultural Triangle Tour" class="package-img">
+                <div class="package-content">
+                    <span class="package-duration">5 Days / 4 Nights</span>
+                    <h3>Cultural Triangle Explorer</h3>
+                    <ul>
+                        <li>Sigiriya Rock Fortress</li>
+                        <li>Dambulla Cave Temple</li>
+                        <li>Kandy Temple of the Tooth</li>
+                        <li>Traditional Cultural Show</li>
+                        <li>Spice Garden Visit</li>
+                    </ul>
+                
+                    <a href="#custom" class="btn">Book Now</a>
+                </div>
+            </div>
+
+            <!-- 7 Day Package -->
+            <div class="package-card">
+                <img src="https://t4.ftcdn.net/jpg/03/62/97/63/360_F_362976347_Kimm7TxnC5WzNPGhHqZNbxkAUPO8xPF8.jpg" alt="Hill Country & Beach" class="package-img">
+                <div class="package-content">
+                    <span class="package-duration">7 Days / 6 Nights</span>
+                    <h3>Hill Country & Beach Escape</h3>
+                    <ul>
+                        <li>Ella's Nine Arch Bridge</li>
+                        <li>Tea Plantation Tour</li>
+                        <li>Train Ride through Hills</li>
+                        <li>Mirissa Beach Relaxation</li>
+                        <li>Whale Watching Experience</li>
+                    </ul>
+                    
+                    <a href="#custom" class="btn">Book Now</a>
+                </div>
+            </div>
+ <!-- 10 Day Package -->
+ <div class="package-card">
+    <img src="https://images.unsplash.com/flagged/photo-1567498975675-a3adf1574cb0?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Z2FsbGV8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=900" alt="Complete Sri Lanka" class="package-img">
+    <div class="package-content">
+        <span class="package-duration">10 Days / 9 Nights</span>
+        <h3>Complete Sri Lanka Experience</h3>
+        <ul>
+            <li>All Cultural Triangle Sites</li>
+            <li>Yala National Park Safari</li>
+            <li>Hill Country Exploration</li>
+            <li>Southern Coastal Paradise</li>
+            <li>Galle Fort Heritage Walk</li>
+        </ul>
+        
+        <a href="#custom" class="btn">Book Now</a>
+    </div>
+</div>
+           <!-- 14 Day Package -->
+           <div class="package-card">
+            <img src="https://images.unsplash.com/photo-1546656495-fc838de15e5c?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y29sb21ibyUyMHNyaSUyMGxhbmthfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=900" alt="Grand Tour" class="package-img">
+            <div class="package-content">
+                <span class="package-duration">14 Days / 13 Nights</span>
+                <h3>Grand Island Adventure</h3>
+                <ul>
+                    <li>Entire Cultural Triangle</li>
+                    <li>Multiple Wildlife Safaris</li>
+                    <li>Complete Hill Country Tour</li>
+                    <li>East & South Coast Beaches</li>
+                    <li>Colombo City Experience</li>
+                </ul>
+                
+                <a href="#custom" class="btn">Book Now</a>
+            </div>
+        </div>
+    </div>
+</section>
+                    
+           
+        </div>
+    </section>
+
+    <!-- Top Destinations -->
+    <section id="destinations" class="destinations">
+        <h2 class="section-title">Top Destinations in Sri Lanka</h2>
+        <div class="dest-grid">
+            <div class="dest-card">
+                <img src="https://images.unsplash.com/photo-1711100360031-24aaccbcd408?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8c2lnaXJpeWF8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=900
+                " alt="Sigiriya">
+                <div class="dest-overlay">
+                    <h3>Sigiriya</h3>
+                    <p>Ancient rock fortress & UNESCO World Heritage Site</p>
+                </div>
+            </div>
+
+            <div class="dest-card">
+                <img src="https://images.squarespace-cdn.com/content/v1/5a3bb03b4c326d76de73ddaa/9732566d-6b33-4a1a-ba0c-1b73ed8848a4/The+Common+Wanderer-9888.jpg" alt="Ella">
+                <div class="dest-overlay">
+                    <h3>Ella</h3>
+                    <p>Scenic hill station with stunning viewpoints</p>
+                </div>
+            </div>
+
+            <div class="dest-card">
+                <img src="https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=450,height=450,dpr=2/tour_img/9da53e394098c239de4455287e38cce94b841682e56a1279d683562dededb7c2.jpg" alt="Yala">
+                <div class="dest-overlay">
+                    <h3>Yala National Park</h3>
+                    <p>Home to leopards, elephants & diverse wildlife</p>
+                </div>
+            </div>
+
+            <div class="dest-card">
+                <img src="https://images.unsplash.com/photo-1592905169881-eff95fe441ed?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGdhbGxlJTIwZm9ydHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=900" alt="Galle">
+                <div class="dest-overlay">
+                    <h3>Galle Fort</h3>
+                    <p>Colonial architecture & coastal charm</p>
+                </div>
+            </div>
+
+            <div class="dest-card">
+                <img src="https://images.unsplash.com/photo-1665849050332-8d5d7e59afb6?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2070" alt="Kandy">
+                <div class="dest-overlay">
+                    <h3>Kandy</h3>
+                    <p>Sacred city & cultural capital</p>
+                </div>
+            </div>
+
+            <div class="dest-card">
+                <img src="https://images.unsplash.com/photo-1725680968792-c8dce6d6cf18?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8amFmZm5hfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=900" alt="Jaffna">
+                <div class="dest-overlay">
+                    <h3>Jaffna</h3>
+                    <p>cultural and historical heart of Sri Lanka’s Northern Province</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Tours -->
+    <section id="custom" class="custom-tours">
+        <h2>Design Your Dream Tour</h2>
+        <p>Every traveler is unique. Let us create a personalized itinerary that matches your interests, budget, and schedule. Our expert team will craft the perfect Sri Lankan adventure just for you.</p>
+        
+        <form class="custom-form" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="duration">Tour Duration</label>
+                <select id="duration" required>
+                    <option value="">Select Duration</option>
+                    <option value="3-5">3-5 Days</option>
+                    <option value="6-8">6-8 Days</option>
+                    <option value="9-12">9-12 Days</option>
+                    <option value="13+">13+ Days</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="interests">Your Interests</label>
+                <textarea id="interests" placeholder="Tell us what you'd like to experience in Sri Lanka..." required></textarea>
+            </div>
+            <button type="submit" class="btn">Request Custom Quote</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>Ceylon Paradise Tours is your trusted partner for exploring Sri Lanka. With years of experience and a passion for hospitality, we create memories that last a lifetime.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#packages">Tour Packages</a>
+                <a href="#destinations">Destinations</a>
+                <a href="#custom">Custom Tours</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>📍 Colombo, Sri Lanka</p>
+                <p>📞 +94 77 123 4567</p>
+                <p>✉️ info@ceylonparadise.com</p>
+                <p>🌐 www.ceylonparadise.com</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 Ceylon Paradise Tours. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        function handleSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            alert(`Thank you ${name}! We'll contact you soon with a customized tour proposal for your Sri Lankan adventure.`);
+            e.target.reset();
+        }
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'linear-gradient(135deg, #1a2f5a 0%, #1e3c72 100%)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)';
+            }
+        });
+    </script>
+</body>
+</html>
